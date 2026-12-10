@@ -24,6 +24,21 @@ export class ApiError extends Error {
   }
 }
 
+const REQUEST_TIMEOUT_MS = 20_000;
+
+async function fetchWithTimeout(url: string, signal?: AbortSignal): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const onAbort = () => controller.abort();
+  signal?.addEventListener('abort', onAbort, { once: true });
+  try {
+    return await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', onAbort);
+  }
+}
+
 async function request<T>(
   path: string,
   params: Record<string, string | number | undefined>,
@@ -40,7 +55,7 @@ async function request<T>(
     let lastErr: unknown;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await fetch(url, { signal, headers: { Accept: 'application/json' } });
+        const res = await fetchWithTimeout(url, signal);
         if (!res.ok) throw new ApiError(`API error ${res.status} for ${path}`, res.status);
         const data = (await res.json()) as T;
         cache.set(url, { at: Date.now(), data });

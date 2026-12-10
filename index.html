@@ -14,10 +14,28 @@
       content="Premium anime wallpaper discovery. 4K images, trending characters, curated favorites."
     />
     <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0A090D" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://anime-pic-api-production.up.railway.app" />
+    <style>
+      #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0A090D;color:#fff;font-family:system-ui,sans-serif;z-index:9999}
+      #splash .logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#A855F7,#EC4899);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;animation:splash-pulse 1.6s ease-in-out infinite}
+      #splash p{margin:0;color:#A69AAF;font-size:14px}
+      @keyframes splash-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.92);opacity:.75}}
+    </style>
   </head>
   <body class="bg-base text-white">
-    <div id="root"></div>
+    <div id="root">
+      <div id="splash" aria-label="Loading AnimePic">
+        <div class="logo">A</div>
+        <p>Loading AnimePic…</p>
+      </div>
+    </div>
+    <noscript>
+      <p style="color: #fff; background: #0a090d; padding: 24px; text-align: center">
+        AnimePic needs JavaScript enabled to browse anime wallpapers.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
