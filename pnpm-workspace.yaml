@@ -3,3 +3,5 @@ overrides:
   browserslist: 4.23.0
   electron-to-chromium: 1.5.200
   node-releases: 2.0.60
+onlyBuiltDependencies:
+  - esbuild
