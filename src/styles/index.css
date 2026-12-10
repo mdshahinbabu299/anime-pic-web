@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-base text-white antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    @apply bg-accent/40 text-white;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-base;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-surface;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-card;
+  }
+}
