@@ -12,11 +12,11 @@ import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
-    <FavoritesProvider>
-      <div className="flex min-h-screen flex-col bg-base text-white">
-        <Navbar />
-        <main className="flex-1">
-          <ErrorBoundary>
+    <ErrorBoundary>
+      <FavoritesProvider>
+        <div className="flex min-h-screen flex-col bg-base text-white">
+          <Navbar />
+          <main className="flex-1">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/explore" element={<Explore />} />
@@ -26,10 +26,10 @@ export default function App() {
               <Route path="/image/:id" element={<ImagePreview />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </ErrorBoundary>
-        </main>
-        <Footer />
-      </div>
-    </FavoritesProvider>
+          </main>
+          <Footer />
+        </div>
+      </FavoritesProvider>
+    </ErrorBoundary>
   );
 }
